@@ -136,6 +136,28 @@
     e.preventDefault(); e.stopPropagation();
     const el=document.getElementById(a.getAttribute('href').slice(1)); el&&el.scrollIntoView({behavior:'smooth',block:'start'});
   },true);
+  // Entrar: o branco sai do botão e toma a tela; o login, que também começa branco, abre em seguida.
+  let white=null;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href$="/login"]');
+    if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return; // nova guia: abre direto
+    if(white){e.preventDefault();return;}
+    if(reduce||!document.body.animate) return;
+    e.preventDefault();e.stopPropagation(); // o menu do celular fica aberto e embranquece junto
+    const text=document.createRange();text.selectNodeContents(a);
+    const r=text.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const reach=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    white=document.createElement('div');white.className='whiteout';
+    white.style.left=x+'px';white.style.top=y+'px';
+    document.body.append(white);
+    // Desenho pequeno (raio 256, miolo cheio até 40%) que só aumenta: leve para o computador.
+    white.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out',fill:'both'});
+    const grow=white.animate([{transform:`scale(${(r.width/2+30)/256})`},{transform:`scale(${reach/(256*.4)})`}],{duration:1700,easing:'cubic-bezier(.5,0,.7,.75)',fill:'both'});
+    let gone=false;const enter=()=>{if(!gone&&white){gone=true;location.href=a.href;}};
+    grow.finished.then(enter,()=>{});setTimeout(enter,2200);
+  },true);
+  // Voltou do login pelo navegador: a página reaparece como estava.
+  window.addEventListener('pageshow',e=>{if(e.persisted&&white){white.remove();white=null;if(!m.hidden)b.click();}});
   const tb=document.getElementById('topbar');
   const onScroll=()=>tb.classList.toggle('scrolled',window.scrollY>8);
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
