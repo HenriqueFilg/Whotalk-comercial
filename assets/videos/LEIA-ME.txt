@@ -1,0 +1,28 @@
+Mídias da página "Por que nós" (seção de histórias).
+
+As mídias rodam sozinhas, direto (sem thumbnail), em loop infinito, sem
+controles e sem como pausar. O card fica no mesmo formato da mídia (16:9),
+sem corte.
+
+1) CorteX operando o sistema  — PRONTO
+   - base: videos/atendimentos.mp4  (gravação do SISTEMA REAL do Whotalk,
+     tela de Atendimentos, feita ao vivo com dados fictícios; 1920x1080,
+     ~0,5 MB, 12,9 s em loop, só modo claro)
+   - por cima: ../cortex-agent.html  (embutido via <iframe> no index.html)
+     põe o cursor azul "CorteX" sobre o vídeo, guiado pelo currentTime do
+     vídeo (sincronia perfeita com os cliques). Zoom no cursor só no início.
+   Cena: a cliente pede o nome do motorista; a CorteX abre o Resumo, digita
+   e envia a resposta com o nome e a placa. Roteiro de tempos/posições na
+   pasta de notas (atendimentos-animacao/tempos-e-posicoes.json).
+   Obs.: o vídeo precisa ser servido com suporte a Range (nginx já faz) para
+   o seek funcionar; o cursor se alinha pelo tempo do vídeo.
+
+2) Labbot criando um fluxo de bot  — PRONTO (labbot.mp4, 1280x720, ~1,3 MB)
+   Conteúdo: a montagem de um fluxo de bot no Labbot, do simples ao complexo.
+   Captura real do sistema.
+
+Como comprimir um vídeo novo em resolução cheia, para ficar leve na VPS:
+  ffmpeg -i "entrada.mp4" -an -c:v libx264 -crf 20 ^
+         -preset slow -pix_fmt yuv420p -movflags +faststart saida.mp4
+(-an tira o áudio; crf 20 mantém boa nitidez. Use -vf "scale=1052:-2"
+antes do -c:v se quiser reduzir a resolução e pesar ainda menos.)

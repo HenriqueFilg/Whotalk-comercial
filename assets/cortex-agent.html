@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorteX operando o sistema</title>
+<style>
+  :root{--blue:#1d63f5}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:Lexend,"Segoe UI",system-ui,sans-serif}
+  .scene{position:absolute;inset:0;overflow:hidden;transform-origin:50% 53%;
+    animation:introzoom 1.15s cubic-bezier(.5,0,.3,1) forwards}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+  .cursor{position:absolute;left:50%;top:53%;z-index:10;transform:translate(-8%,-4%);
+    will-change:left,top;filter:drop-shadow(0 .9vh 1.8vh rgba(5,20,60,.4))}
+  .cursor svg{width:4.6vh;height:4.6vh;display:block}
+  .pulse{position:absolute;left:12%;top:10%;width:3.4vh;height:3.4vh;border-radius:50%;
+    border:.32vh solid var(--blue);opacity:0;transform:translate(-50%,-50%) scale(.4);pointer-events:none}
+  .label{position:absolute;left:4vh;top:3.6vh;white-space:nowrap;background:var(--blue);color:#fff;
+    font-size:2vh;font-weight:700;letter-spacing:.02em;padding:.7vh 1.4vh;border-radius:1.2vh;
+    box-shadow:0 1.4vh 3vh -1vh rgba(10,42,122,.55);animation:labelfade 1.9s ease forwards}
+  .label::before{content:"";position:absolute;left:-.7vh;top:1.1vh;width:1.4vh;height:1.4vh;
+    background:var(--blue);transform:rotate(45deg);border-radius:.2vh}
+
+  @keyframes introzoom{0%{transform:scale(1.85)}100%{transform:scale(1)}}
+  @keyframes labelfade{0%,48%{opacity:1}100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.scene{animation:none;transform:none}.label{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+  <div class="scene">
+    <video id="v" autoplay muted loop playsinline preload="auto" aria-label="Atendimento no sistema Whotalk, operado pela CorteX">
+      <source src="videos/atendimentos.mp4" type="video/mp4">
+    </video>
+    <div class="cursor" id="cur">
+      <span class="pulse" id="pulse"></span>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 2 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14.2 L18 14 Z" fill="#1d63f5" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+      <span class="label">CorteX</span>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var v=document.getElementById('v'), cur=document.getElementById('cur'), pulse=document.getElementById('pulse');
+    var D=12.9;
+    // tempo(s) -> [x%, y%] na tela (1440x810 do sistema). Alvo = centro do elemento.
+    var K=[
+      [0.0 ,50.0 ,53.0],
+      [0.9 ,50.0 ,53.0],
+      [1.11,97.85,3.83],   // clica no ícone -> abre Resumo da CorteX
+      [1.7 ,97.85,3.83],
+      [4.6 ,72.0 ,84.0],   // desce enquanto o resumo fecha (4.91)
+      [5.70,72.95,95.06],  // clica em "Digite uma mensagem"
+      [6.3 ,72.95,95.06],
+      [9.17,90.0 ,95.06],  // fim da digitacao, desloca p/ enviar
+      [10.12,96.18,95.06], // clica em enviar
+      [10.9,96.18,95.06],
+      [12.4,60.0 ,62.0],   // recomeca / dissolve
+      [12.9,50.0 ,53.0]
+    ];
+    var CLICKS=[1.11,5.70,10.12];
+    function smooth(a){return a*a*(3-2*a);}
+    function pos(t){
+      if(t<=K[0][0])return[K[0][1],K[0][2]];
+      for(var i=1;i<K.length;i++){
+        if(t<=K[i][0]){
+          var p0=K[i-1],p1=K[i];
+          var a=smooth((t-p0[0])/((p1[0]-p0[0])||1));
+          return[p0[1]+(p1[1]-p0[1])*a, p0[2]+(p1[2]-p0[2])*a];
+        }
+      }
+      return[K[K.length-1][1],K[K.length-1][2]];
+    }
+    function frame(){
+      var t=(v.currentTime||0)%D;
+      var p=pos(t);
+      cur.style.left=p[0]+'%'; cur.style.top=p[1]+'%';
+      var op=0,sc=.4;
+      for(var i=0;i<CLICKS.length;i++){
+        var d=t-CLICKS[i];
+        if(d>=-0.02 && d<0.5){ var a=Math.max(0,d)/0.5; op=(1-a)*0.85; sc=.4+a*1.7; break; }
+      }
+      pulse.style.opacity=op; pulse.style.transform='translate(-50%,-50%) scale('+sc+')';
+      requestAnimationFrame(frame);
+    }
+    v.addEventListener('loadedmetadata',function(){ if(v.duration)D=v.duration; });
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

@@ -692,3 +692,10 @@ mark.fill{background:color-mix(in srgb,#f2a900 22%,transparent);color:var(--fg);
 .feat.is-star .ic{background:var(--accent);color:#fff}
 .ai-close{max-width:860px;margin:44px 0 0;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--fg);font-family:var(--display);letter-spacing:-.01em}
 .ai-ctas{margin-top:36px}
+
+/* Vídeos: card no mesmo formato do vídeo (16:9) e sem corte; painel neutro enquanto não há arquivo */
+.story.img-top .story-video{aspect-ratio:16/9}
+.story-video{background:var(--bg-2)}
+.story-video video{object-fit:contain}
+/* CorteX: animação embutida (parece vídeo), sem interação */
+.cortex-anim iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
