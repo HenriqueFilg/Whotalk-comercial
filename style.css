@@ -60,9 +60,10 @@ header.scrolled .bar{background:color-mix(in srgb,var(--surface) 52%,transparent
 .burger{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:10px;width:42px;height:42px;cursor:pointer}
 .mobile-menu{border-top:1px solid var(--line);padding-block:16px}
 .mobile-menu a{display:block;padding:10px 0;font-weight:500}
-@media(max-width:1060px){.nav ul{display:none}.burger{display:inline-grid;place-items:center}}
+@media(max-width:1140px){.nav ul{display:none}.burger{display:inline-grid;place-items:center}}
+@media(min-width:1141px){.mobile-menu{display:none}}
 .nav ul a,.nav-end a{white-space:nowrap}
-@media(max-width:640px){.nav-end .talk{display:none}}
+@media(max-width:680px){.nav-end .talk{display:none}}
 @media(max-width:560px){.nav-end .login{display:none}}
 
 /* hero */
