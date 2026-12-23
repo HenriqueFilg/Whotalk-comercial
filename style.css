@@ -684,3 +684,11 @@ mark.fill{background:color-mix(in srgb,#f2a900 22%,transparent);color:var(--fg);
 @media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Seção CorteX / IA da Whotalk (home) — acento azul da IA */
+.ai-band{--accent:#1d63f5;--accent-text:#1d63f5;--cobalt:#1d63f5;background:color-mix(in srgb,#1d63f5 6%,var(--bg));border-block:1px solid color-mix(in srgb,#1d63f5 12%,transparent)}
+.ai-band .sec-head{max-width:820px}
+.ai-band .lead strong,.ai-close strong{color:var(--accent-text);font-weight:700}
+.feat.is-star{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.feat.is-star .ic{background:var(--accent);color:#fff}
+.ai-close{max-width:860px;margin:44px 0 0;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--fg);font-family:var(--display);letter-spacing:-.01em}
+.ai-ctas{margin-top:36px}
