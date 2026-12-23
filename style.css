@@ -699,3 +699,33 @@ mark.fill{background:color-mix(in srgb,#f2a900 22%,transparent);color:var(--fg);
 .story-video video{object-fit:contain}
 /* CorteX: animação embutida (parece vídeo), sem interação */
 .cortex-anim iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+
+/* Mural: card no formato do print (sem corte, imagem nitida) */
+.story-media.mural-shot{aspect-ratio:1565/887}
+
+/* Pipelines: card no formato do print (sem corte) */
+.story-media.pipelines-shot{aspect-ratio:1372/745}
+
+/* Departamentos: três prints alternando no mesmo card, no formato deles (sem corte) */
+.story-media.deps-shot{aspect-ratio:1190/638;background:#f5f7fb}
+/* troca: o print atual desfoca e o proximo esmaece por cima. O 4o e uma copia do 1o, para o loop recomecar sem emenda.
+   A escala minima esconde as bordas claras que o desfoque cria */
+.deps-track{position:absolute;inset:0;overflow:hidden}
+.deps-track img{position:absolute;inset:0;animation:deps1 18s ease-in-out infinite;will-change:opacity,filter}
+.deps-track img:nth-child(n+2){opacity:0}
+.deps-track img:nth-child(2){animation-name:deps2}
+.deps-track img:nth-child(3){animation-name:deps3}
+.deps-track img:nth-child(4){animation-name:deps4}
+@keyframes deps1{0%,23%{filter:blur(0);transform:scale(1)}31%,40%{filter:blur(12px);transform:scale(1.06)}41%,100%{filter:blur(0);transform:scale(1)}}
+@keyframes deps2{0%,25%{opacity:0;filter:blur(0);transform:scale(1)}33.3%,56.3%{opacity:1;filter:blur(0);transform:scale(1)}64.3%,70%{opacity:1;filter:blur(12px);transform:scale(1.06)}71%,100%{opacity:0;filter:blur(0);transform:scale(1)}}
+@keyframes deps3{0%,58.3%{opacity:0;filter:blur(0);transform:scale(1)}66.6%,89.7%{opacity:1;filter:blur(0);transform:scale(1)}97.7%,100%{opacity:1;filter:blur(12px);transform:scale(1.06)}}
+@keyframes deps4{0%,91.7%{opacity:0}100%{opacity:1}}
+
+/* 4Check: card no formato do print (sem corte) */
+.story-media.fourcheck-shot{aspect-ratio:1225/816}
+
+/* Arquivos: card na proporcao do print (inteiro) */
+.story-media.arquivos-shot{aspect-ratio:1457/941}
+
+/* Integracoes: card na proporcao do print (inteiro) */
+.story-media.integracoes-shot{aspect-ratio:1600/935}
